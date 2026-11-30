@@ -97,3 +97,12 @@ Todos os casos CT001 a CT032 foram executados e aprovados nos cenários registra
 ## Reprodução
 
 Os comandos das suítes unitária, de integração, de interface, de operação e de compatibilidade estão no [README](../README.md), junto com as variáveis de ambiente e a preparação do banco descartável.
+
+## Validação complementar de matrícula e nome
+
+Os casos CT033 e CT034 passaram na API com MySQL e na interface com Chrome, em uma instância descartável. Esta execução complementa os 32 casos da rodada de referência acima.
+
+| Caso | Resultado | Evidência |
+|---|---|---|
+| CT033 | Aprovado | O formulário e a API rejeitaram `A12345`, `1234` e `1234567`. A API rejeitou alterações com esses formatos e com hífen, preservou o cadastro original e aceitou `123456` e uma matrícula de seis dígitos com zero à esquerda. |
+| CT034 | Aprovado | O formulário sinalizou o nome com número. A API recusou o formato no cadastro e na alteração, preservou o cadastro original e aceitou João da Silva. |

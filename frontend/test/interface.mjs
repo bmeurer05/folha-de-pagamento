@@ -88,9 +88,9 @@ try {
     return { status: response.status, body: await response.json().catch(() => null) };
   }, path, method, data ?? null);
 
-  const ana = { matricula: 'P001', nome: 'Ana', salarioBase: '2000', tipo: 'PADRAO' };
-  const bruno = { matricula: 'C001', nome: 'Bruno', salarioBase: '2000', tipo: 'COMISSIONADO', vendas: '10000', comissao: '10' };
-  const carla = { matricula: 'Q001', nome: 'Carla', salarioBase: '1500', tipo: 'PRODUCAO', quantidade: 100, valorUnidade: '5' };
+  const ana = { matricula: '020001', nome: 'Ana', salarioBase: '2000', tipo: 'PADRAO' };
+  const bruno = { matricula: '010001', nome: 'Bruno', salarioBase: '2000', tipo: 'COMISSIONADO', vendas: '10000', comissao: '10' };
+  const carla = { matricula: '030001', nome: 'Carla', salarioBase: '1500', tipo: 'PRODUCAO', quantidade: 100, valorUnidade: '5' };
 
   await send('Page.navigate', { url: base });
   await until(() => !!document.querySelector('.login-form'), 'CT003: login obrigatório');
@@ -110,7 +110,7 @@ try {
   await send('Page.reload', {});
   await until(() => document.querySelectorAll('.datagrid tbody tr').length === 3, 'CT021: três colaboradores');
   const grid = (await text('.datagrid tbody')).replace(/\s+/g, ' ');
-  for (const pattern of [/P001.*Ana.*Padrão.*2\.000,00/, /C001.*Bruno.*Comissionado.*3\.000,00/, /Q001.*Carla.*Por produção.*2\.000,00/]) {
+  for (const pattern of [/020001.*Ana.*Padrão.*2\.000,00/, /010001.*Bruno.*Comissionado.*3\.000,00/, /030001.*Carla.*Por produção.*2\.000,00/]) {
     assert.match(grid, pattern);
   }
   console.log('CT021 aprovado');
@@ -124,28 +124,28 @@ try {
     control.dispatchEvent(new Event(control.matches('select') ? 'change' : 'input', { bubbles: true }));
   }, selector, value);
 
-  for (const [busca, esperado] of [['Ana', 'P001'], ['C001', 'C001']]) {
+  for (const [busca, esperado] of [['Ana', '020001'], ['010001', '010001']]) {
     await filtro('.filters input', busca);
     assert.deepEqual(await matriculas(), [esperado], 'CT022');
   }
-  await filtro('.filters input', 'X999');
+  await filtro('.filters input', '999999');
   assert.deepEqual(await matriculas(), [], 'CT023');
   assert.match(await text('.empty'), /Nenhum colaborador corresponde à busca/);
   await filtro('.filters input', '');
-  for (const [categoria, esperado] of [['PADRAO', 'P001'], ['COMISSIONADO', 'C001'], ['PRODUCAO', 'Q001']]) {
+  for (const [categoria, esperado] of [['PADRAO', '020001'], ['COMISSIONADO', '010001'], ['PRODUCAO', '030001']]) {
     await filtro('.filters select:first-of-type', categoria);
     assert.deepEqual(await matriculas(), [esperado], 'CT024');
   }
   await filtro('.filters select:first-of-type', '');
   const ordenacao = '.filters label:last-child select';
   await filtro(ordenacao, 'nome');
-  assert.deepEqual(await matriculas(), ['P001', 'C001', 'Q001'], 'CT025');
+  assert.deepEqual(await matriculas(), ['020001', '010001', '030001'], 'CT025');
   await filtro(ordenacao, 'matricula');
-  assert.deepEqual(await matriculas(), ['C001', 'P001', 'Q001'], 'CT025');
+  assert.deepEqual(await matriculas(), ['010001', '020001', '030001'], 'CT025');
   await filtro(ordenacao, 'salarioFinal');
   const porSalario = await matriculas();
-  assert.equal(porSalario[2], 'C001', 'CT025');
-  assert.deepEqual(porSalario.slice(0, 2).sort(), ['P001', 'Q001']);
+  assert.equal(porSalario[2], '010001', 'CT025');
+  assert.deepEqual(porSalario.slice(0, 2).sort(), ['020001', '030001']);
   console.log('CT022, CT023, CT024 e CT025 aprovados');
 
   await click('Novo');
@@ -154,7 +154,7 @@ try {
   await until(() => !!document.querySelector('.editor [role=alert]'), 'CT007: erro de duplicidade');
   assert.match(await text('.editor [role=alert]'), /matrícula/i);
   await click('Cancelar');
-  assert.equal((await api('/colaboradores')).body.find(c => c.matricula === 'P001').nome, 'Ana');
+  assert.equal((await api('/colaboradores')).body.find(c => c.matricula === '020001').nome, 'Ana');
   console.log('CT007 aprovado');
 
   async function invalid(caseId, data, field, invalidity, message) {
@@ -172,13 +172,17 @@ try {
     assert.equal((await api('/colaboradores')).body.length, 3, caseId + ': base preservada');
     console.log(caseId + ' aprovado');
   }
-  await invalid('CT008', { ...ana, matricula: 'INV', nome: '' }, 'nome', 'valueMissing', /nome/i);
-  await invalid('CT009', { ...ana, matricula: 'INV', salarioBase: '-0.01' }, 'salarioBase', 'rangeUnderflow', /salário base/i);
-  await invalid('CT011', { ...bruno, matricula: 'INV', vendas: '-0.01' }, 'vendas', 'rangeUnderflow', /vendas/i);
-  await invalid('CT012 (abaixo)', { ...bruno, matricula: 'INV', comissao: '-0.01' }, 'comissao', 'rangeUnderflow', /comissão/i);
-  await invalid('CT012 (acima)', { ...bruno, matricula: 'INV', comissao: '100.01' }, 'comissao', 'rangeOverflow', /comissão/i);
-  await invalid('CT015', { ...carla, matricula: 'INV', quantidade: -1 }, 'quantidade', 'rangeUnderflow', /quantidade/i);
-  await invalid('CT016', { ...carla, matricula: 'INV', valorUnidade: '-0.01' }, 'valorUnidade', 'rangeUnderflow', /valor unitário/i);
+  await invalid('CT008', { ...ana, matricula: '040001', nome: '' }, 'nome', 'valueMissing', /nome/i);
+  await invalid('CT009', { ...ana, matricula: '040001', salarioBase: '-0.01' }, 'salarioBase', 'rangeUnderflow', /salário base/i);
+  await invalid('CT011', { ...bruno, matricula: '040001', vendas: '-0.01' }, 'vendas', 'rangeUnderflow', /vendas/i);
+  await invalid('CT012 (abaixo)', { ...bruno, matricula: '040001', comissao: '-0.01' }, 'comissao', 'rangeUnderflow', /comissão/i);
+  await invalid('CT012 (acima)', { ...bruno, matricula: '040001', comissao: '100.01' }, 'comissao', 'rangeOverflow', /comissão/i);
+  await invalid('CT015', { ...carla, matricula: '040001', quantidade: -1 }, 'quantidade', 'rangeUnderflow', /quantidade/i);
+  await invalid('CT016', { ...carla, matricula: '040001', valorUnidade: '-0.01' }, 'valorUnidade', 'rangeUnderflow', /valor unitário/i);
+  for (const matricula of ['A12345', '1234', '1234567']) {
+    await invalid('CT033', { ...ana, matricula }, 'matricula', 'patternMismatch', /exatamente seis dígitos/i);
+  }
+  await invalid('CT034', { ...ana, matricula: '040001', nome: 'Ana 2' }, 'nome', 'patternMismatch', /apenas letras/i);
 
   const select = name => run(value =>
     [...document.querySelectorAll('.datagrid input')].find(input => input.getAttribute('aria-label').startsWith('Selecionar ' + value + ',')).click(), name);
@@ -188,7 +192,7 @@ try {
   await click('Folha individual');
   await until(() => !!document.querySelector('.report tbody tr'), 'CT027: folha individual');
   assert.equal(await run(() => document.querySelectorAll('.report tbody tr').length), 1);
-  assert.match(await text('.report tbody'), /C001.*Bruno.*Comissionado.*3\.000,00/s);
+  assert.match(await text('.report tbody'), /010001.*Bruno.*Comissionado.*3\.000,00/s);
   await click('Voltar');
   await select('Carla');
   await click('Detalhes');
@@ -197,7 +201,7 @@ try {
 
   await click('Folha consolidada');
   await until(() => !!document.querySelector('.report .total'), 'CT028: folha consolidada');
-  assert.deepEqual(await run(() => [...document.querySelectorAll('.report tbody tr td:first-child')].map(td => td.textContent).sort()), ['C001', 'P001', 'Q001']);
+  assert.deepEqual(await run(() => [...document.querySelectorAll('.report tbody tr td:first-child')].map(td => td.textContent).sort()), ['010001', '020001', '030001']);
   assert.match(await text('.report .total'), /7\.000,00/);
   await click('Voltar');
   await click('Resumo');
@@ -211,17 +215,17 @@ try {
   await until(() => !!document.querySelector('dialog[open]'), 'CT020: confirmação');
   await click('Cancelar', 'dialog button');
   assert.equal(await run(() => !!document.querySelector('dialog[open]')), false, 'CT019');
-  assert.ok((await matriculas()).includes('P001'), 'CT019: cadastro permanece na grade');
-  assert.ok((await api('/colaboradores')).body.some(c => c.matricula === 'P001'), 'CT019: cadastro preservado');
+  assert.ok((await matriculas()).includes('020001'), 'CT019: cadastro permanece na grade');
+  assert.ok((await api('/colaboradores')).body.some(c => c.matricula === '020001'), 'CT019: cadastro preservado');
   console.log('CT019 aprovado');
   await click('Excluir', '.toolbar button');
   await until(() => !!document.querySelector('dialog[open]'), 'CT020: confirmação após cancelamento');
   await click('Excluir', 'dialog button');
   await until(() => document.querySelectorAll('.datagrid tbody tr').length === 2, 'CT020: exclusão na grade');
-  assert.doesNotMatch(await text('.datagrid tbody'), /P001/);
+  assert.doesNotMatch(await text('.datagrid tbody'), /020001/);
   await click('Folha consolidada');
   await until(() => !!document.querySelector('.report tbody tr'), 'CT020: folha após exclusão');
-  assert.doesNotMatch(await text('.report tbody'), /P001/);
+  assert.doesNotMatch(await text('.report tbody'), /020001/);
   console.log('CT020 aprovado');
 } finally {
   socket?.close();
