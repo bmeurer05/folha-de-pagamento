@@ -5,8 +5,11 @@ import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
 
 public record DadosColaborador(
-    @NotBlank(message = "Informe a matrícula.") @Size(max = 40) String matricula,
-    @NotBlank(message = "Informe o nome.") @Size(max = 160) String nome,
+    @NotBlank(message = "Informe a matrícula.")
+    @Pattern(regexp = "[0-9]{6}", message = "A matrícula deve conter exatamente seis dígitos de 0 a 9.") String matricula,
+    @NotBlank(message = "Informe o nome.") @Size(max = 160)
+    @Pattern(regexp = "\\p{L}[\\p{L}\\p{M}]*(?: +\\p{L}[\\p{L}\\p{M}]*)*",
+             message = "O nome deve conter apenas letras e espaços entre palavras.") String nome,
     @NotNull(message = "Selecione a categoria.") Tipo tipo,
     @NotNull(message = "Informe o salário base.")
     @PositiveOrZero(message = "O salário base não pode ser negativo.")

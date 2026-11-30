@@ -105,3 +105,12 @@ O resultado de desempenho se aplica ao cenário local descrito. A conferência d
 | SHA-256 do inventário | `2717AD11949205B18A25EED7287EA4D47EC6474DEE7FA5EE8F75669E43B1AD6A` nas duas leituras |
 
 O inventário inclui caminho relativo, tamanho, data de modificação e SHA-256 do conteúdo de cada arquivo. A versão clássica foi usada somente para leitura. Nenhum comando de execução foi direcionado aos seus contêineres ou banco. As alterações modernas permanecem na cópia de trabalho local.
+
+## Validação complementar de matrícula e nome
+
+Os casos CT033 e CT034 passaram na API com MySQL e na interface com Chrome, em uma instância descartável. Esta execução complementa os 32 casos da rodada de referência acima.
+
+| Caso | Resultado | Evidência |
+|---|---|---|
+| CT033 | Aprovado | O formulário e a API rejeitaram `A12345`, `1234` e `1234567`. A API rejeitou alterações com esses formatos e com hífen, preservou o cadastro original e aceitou `123456` e uma matrícula de seis dígitos com zero à esquerda. |
+| CT034 | Aprovado | O formulário sinalizou o nome com número. A API recusou o formato no cadastro e na alteração, preservou o cadastro original e aceitou João da Silva. |

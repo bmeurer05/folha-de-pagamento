@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { randomUUID } from 'node:crypto';
+import { randomInt } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 
 const { FOLHA_URL, ADMIN_USER = 'admin', ADMIN_PASSWORD, PLAYWRIGHT_MODULE } = process.env;
@@ -21,7 +21,7 @@ for (const [nome, iniciar] of [
     assert.equal(await page.locator('.statusbar').getByText('Usuário: ' + ADMIN_USER, { exact: true }).count(), 1);
     await page.getByRole('button', { name: 'Novo colaborador', exact: true }).click();
 
-    const matricula = 'COMP-' + randomUUID().slice(0, 8);
+    const matricula = String(randomInt(100000, 1000000));
     await page.getByLabel('Matrícula', { exact: true }).fill(matricula);
     await page.getByLabel('Nome completo').fill('Colaborador de compatibilidade');
     await page.getByLabel('Salário base (R$)').fill('2000');

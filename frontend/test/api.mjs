@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict';
-import { randomUUID } from 'node:crypto';
+import { randomInt } from 'node:crypto';
 import { test } from 'node:test';
 
 const base = process.env.FOLHA_URL || 'http://localhost:8080';
 const usuario = process.env.ADMIN_USER || 'admin';
 const senha = process.env.ADMIN_PASSWORD;
 
-test('CT001–CT018, CT020–CT021, CT026–CT028 e CT030 via API com MySQL', async () => {
+test('CT001–CT018, CT020–CT021, CT026–CT028, CT030, CT033 e CT034 via API com MySQL', async () => {
   assert.ok(senha, 'Configure ADMIN_PASSWORD para testar uma instância com banco exclusivo.');
-  const prefixo = randomUUID().slice(0, 8);
+  const prefixo = String(randomInt(1000, 10000));
   const criados = new Set();
   let cookie = '';
 
@@ -42,9 +42,9 @@ test('CT001–CT018, CT020–CT021, CT026–CT028 e CT030 via API com MySQL', as
     return registro;
   }
 
-  const padrao = { matricula: prefixo + 'P', nome: 'Ana', salarioBase: 2000, tipo: 'PADRAO' };
-  const comissao = { matricula: prefixo + 'C', nome: 'Bruno', salarioBase: 2000, tipo: 'COMISSIONADO', vendas: 10000, comissao: 10 };
-  const producao = { matricula: prefixo + 'Q', nome: 'Carla', salarioBase: 1500, tipo: 'PRODUCAO', quantidade: 100, valorUnidade: 5 };
+  const padrao = { matricula: prefixo + '01', nome: 'Ana', salarioBase: 2000, tipo: 'PADRAO' };
+  const comissao = { matricula: prefixo + '02', nome: 'Bruno', salarioBase: 2000, tipo: 'COMISSIONADO', vendas: 10000, comissao: 10 };
+  const producao = { matricula: prefixo + '03', nome: 'Carla', salarioBase: 1500, tipo: 'PRODUCAO', quantidade: 100, valorUnidade: 5 };
 
   await requisitar('/colaboradores', 401);
   await requisitar('/colaboradores', 403, { method: 'POST', data: padrao });
@@ -76,6 +76,25 @@ test('CT001–CT018, CT020–CT021, CT026–CT028 e CT030 via API com MySQL', as
     await cadastrar({ ...producao, quantidade: -1 }, 400);
     await cadastrar({ ...producao, valorUnidade: -1 }, 400);
 
+    const rotaAna = '/colaboradores/' + ana.id;
+    for (const matricula of ['A12345', '1234', '1234567']) {
+      await cadastrar({ ...padrao, matricula }, 400);
+      await requisitar(rotaAna, 400, { method: 'PUT', csrf: true, data: { ...padrao, matricula } });
+    }
+    await cadastrar({ ...padrao, matricula: prefixo + '40', nome: 'Ana 2' }, 400);
+    await requisitar(rotaAna, 400, { method: 'PUT', csrf: true, data: { ...padrao, matricula: '12-345' } });
+    await requisitar(rotaAna, 400, { method: 'PUT', csrf: true, data: { ...padrao, nome: 'Ana 2' } });
+    const preservada = (await requisitar('/colaboradores', 200)).find(c => c.id === ana.id);
+    assert.equal(preservada.matricula, padrao.matricula);
+    assert.equal(preservada.nome, padrao.nome);
+    const seisDigitos = await cadastrar({ ...padrao, matricula: '123456' });
+    assert.equal(seisDigitos.matricula, '123456');
+    const matriculaComZero = '0' + prefixo + '4';
+    const comAcento = await cadastrar({ ...padrao, matricula: matriculaComZero, nome: 'João da Silva' });
+    assert.equal(comAcento.matricula, matriculaComZero);
+    assert.equal(comAcento.nome, 'João da Silva');
+    console.log('CT033 e CT034: criação e alteração inválidas rejeitadas; zeros iniciais e acentos preservados.');
+
     const valoresValidos = [
       [{ ...padrao, salarioBase: 0 }, '0.00'],
       [{ ...comissao, comissao: 0 }, '2000.00'],
@@ -85,7 +104,7 @@ test('CT001–CT018, CT020–CT021, CT026–CT028 e CT030 via API com MySQL', as
       [{ ...producao, valorUnidade: 0 }, '1500.00'],
     ];
     for (const [indice, [dados, esperado]] of valoresValidos.entries()) {
-      const registro = await cadastrar({ ...dados, matricula: prefixo + '-' + indice });
+      const registro = await cadastrar({ ...dados, matricula: prefixo + '1' + indice });
       assert.equal(registro.salarioFinal, esperado);
     }
 

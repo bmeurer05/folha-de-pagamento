@@ -40,8 +40,13 @@ export function Cadastro({ inicial, salvar, cancelar }) {
     <form onSubmit={enviar}>
       <fieldset disabled={ocupado}>
         <div className="form-grid">
-          <label>Matrícula<input name="matricula" required maxLength="40" value={valores.matricula} onChange={alterar} /></label>
-          <label>Nome completo<input name="nome" required maxLength="160" value={valores.nome} onChange={alterar} /></label>
+          <label>Matrícula<input name="matricula" required inputMode="numeric"
+            pattern="[0-9]{6}" title="Use exatamente seis dígitos de 0 a 9."
+            value={valores.matricula} onChange={alterar} /></label>
+          <label>Nome completo<input name="nome" required maxLength="160"
+            pattern={String.raw`\p{L}[\p{L}\p{M}]*(?: +\p{L}[\p{L}\p{M}]*)*`}
+            title="Use apenas letras e espaços entre palavras."
+            value={valores.nome} onChange={alterar} /></label>
           <label>Categoria<select name="tipo" value={valores.tipo} onChange={alterar}>
             {Object.entries(tipos).map(([id, nome]) => <option key={id} value={id}>{nome}</option>)}
           </select></label>

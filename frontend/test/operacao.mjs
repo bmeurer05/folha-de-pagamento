@@ -28,7 +28,7 @@ async function request(path, expected, method = 'GET', payload) {
 }
 await request('/login', 204, 'POST', new URLSearchParams({ username: ADMIN_USER, password: ADMIN_PASSWORD }));
 
-const fixture = { matricula: 'P001', nome: 'Ana', tipo: 'PADRAO', salarioBase: '2000.00' };
+const fixture = { matricula: '020001', nome: 'Ana', tipo: 'PADRAO', salarioBase: '2000.00' };
 switch (process.argv[2]) {
   case 'preparar': {
     assert.deepEqual(await request('/colaboradores', 200), []);
@@ -39,10 +39,10 @@ switch (process.argv[2]) {
   case 'persistencia': {
     const rows = await request('/colaboradores', 200);
     assert.equal(rows.length, 1);
-    assert.equal(rows[0].matricula, 'P001');
+    assert.equal(rows[0].matricula, '020001');
     assert.equal(rows[0].salarioBase, '2500.00');
     assert.equal(rows[0].salarioFinal, '2500.00');
-    console.log('CT029 aprovado: P001 permaneceu com salário base e final de R$ 2.500,00.');
+    console.log('CT029 aprovado: 020001 permaneceu com salário base e final de R$ 2.500,00.');
     break;
   }
   case 'desempenho': {
@@ -55,7 +55,7 @@ switch (process.argv[2]) {
       return result;
     }
     for (let i = 0; i < 30; i++) {
-      const matricula = 'DESEMP-' + (i + 1);
+      const matricula = String(800000 + i);
       const record = await timed('cadastro', () => request('/colaboradores', 201, 'POST', {
         matricula, nome: 'Comissionado de teste', tipo: 'COMISSIONADO',
         salarioBase: '2000.00', vendas: '10000.00', comissao: '10.00',
