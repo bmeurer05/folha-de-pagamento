@@ -16,18 +16,16 @@ export function Detalhes({ colaborador: c }) {
   </dl>;
 }
 
-export function Folha({ dados, modo, voltar }) {
+export function Folha({ dados, modo }) {
   const titulo = { individual: 'Folha individual', consolidada: 'Folha consolidada', resumo: 'Resumo da folha' }[modo];
   return <section className="panel report">
-    <div className="report-head"><div><h2>{titulo}</h2>
-      <p>{dados.colaboradores.length} {dados.colaboradores.length === 1 ? 'colaborador' : 'colaboradores'}</p></div>
-      <div className="actions no-print"><button className="secondary" onClick={voltar}>Voltar</button>
-        <button onClick={() => window.print()}>Imprimir</button></div>
+    <div className="report-head"><h2 id="folha-titulo">{titulo}</h2>
+      <p>{dados.colaboradores.length} {dados.colaboradores.length === 1 ? 'colaborador' : 'colaboradores'}</p>
     </div>
-    {modo !== 'resumo' && <div className="table-wrap"><table>
-      <thead><tr><th>Matrícula</th><th>Nome</th><th>Categoria</th><th>Salário final</th></tr></thead>
+    {modo !== 'resumo' && <div className="table-wrap"><table aria-labelledby="folha-titulo">
+      <thead><tr><th scope="col">Matrícula</th><th scope="col">Nome</th><th scope="col">Categoria</th><th scope="col" className="money">Salário final</th></tr></thead>
       <tbody>{dados.colaboradores.map(c => <tr key={c.id}><td>{c.matricula}</td><td>{c.nome}</td>
-        <td>{tipos[c.tipo]}</td><td>{moeda(c.salarioFinal)}</td></tr>)}</tbody>
+        <td>{tipos[c.tipo]}</td><td className="money">{moeda(c.salarioFinal)}</td></tr>)}</tbody>
     </table></div>}
     {modo === 'individual' && <Detalhes colaborador={dados.colaboradores[0]} />}
     <div className="total"><span>Total da folha</span><strong>{moeda(dados.total)}</strong></div>
