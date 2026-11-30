@@ -1,2 +1,31 @@
-# folha-de-pagamento
-Projeto desenvolvido para unidade curricular de Gestão e Qualidade de Software.
+# Folha de pagamento
+
+Projeto desenvolvido para a unidade curricular de Gestão e Qualidade de Software. A aplicação reúne cadastro e consulta de colaboradores, cálculo de remuneração e emissão de folhas individual, consolidada e resumo. A emissão reflete os cadastros atuais e pode ser impressa ou salva em PDF pelo navegador.
+
+## Executar com Docker Compose
+
+1. Na raiz do projeto, copie `.env.example` para `.env` e preencha `ADMIN_PASSWORD` e `DB_PASSWORD` com senhas próprias. O usuário padrão é `admin`.
+2. Execute `docker compose up --build -d`.
+3. Abra [a aplicação local](http://localhost:8080) e entre com o usuário e a senha configurados.
+
+`docker compose down` encerra a aplicação. O volume `folha_mysql` mantém os cadastros entre execuções.
+
+No Windows, inicie o Docker Desktop. Se o PowerShell não reconhecer `docker`, use o caminho completo do executável. A partir da pasta externa `Documents\folha-de-pagamento`, entre primeiro na pasta que contém `compose.yaml`.
+
+```powershell
+Set-Location .\folha-de-pagamento
+& "$env:ProgramFiles\Docker\Docker\resources\bin\docker.exe" compose up --build -d
+```
+
+## Executar em desenvolvimento
+
+- Backend: Java 17 ou posterior, Maven 3.9 e MySQL 8.4. Crie o banco `folha` e um usuário `folha` com acesso ao banco. Configure as variáveis de ambiente `DB_PASSWORD` e `ADMIN_PASSWORD`. As variáveis opcionais são `DB_URL`, `DB_USER` e `ADMIN_USER`. Em `backend`, execute `mvn spring-boot:run`.
+- Frontend: Node.js 24. Em `frontend`, execute `npm ci` e `npm run dev`, depois abra [a interface de desenvolvimento](http://localhost:5173). O Vite encaminha a API para a porta 8080 do backend.
+
+## Regras e validação
+
+A comissão padrão é de 5% e uma comissão explícita de 0% é válida. Quantidade produzida é um número inteiro. Valores monetários e percentuais aceitam até duas casas decimais, e o adicional é arredondado para centavos pelo método de metade para cima. O total da folha é a soma das remunerações individuais arredondadas.
+
+Em `backend`, execute `mvn test` para verificar as regras de cálculo. Em `frontend`, execute `npm run build` para compilar a interface.
+
+Para o teste de integração, inicie uma instância com banco MySQL exclusivo para testes, exporte `ADMIN_PASSWORD` e, se necessário, `ADMIN_USER` e `FOLHA_URL`. Em `frontend`, execute `node --test test/api.mjs`. O teste cadastra registros fictícios, verifica autenticação, validação, manutenção e emissão, e remove os registros que criou. Os casos de teste de aceitação CT001 a CT032 estão em [Requisitos](doc/requisitos.md#88-especificação-de-casos-de-teste).
