@@ -21,13 +21,14 @@ services:
       DB_PASSWORD: ${DB_PASSWORD:?Configure DB_PASSWORD no arquivo .env}
       ADMIN_USER: ${ADMIN_USER:-admin}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Configure ADMIN_PASSWORD no arquivo .env}
+      SERVER_SERVLET_SESSION_COOKIE_NAME: FOLHA_MODERNA_SESSION
     depends_on:
       db:
         condition: service_healthy
   frontend:
     build: frontend
     ports:
-      - "127.0.0.1:8080:80"
+      - "127.0.0.1:8081:80"
     depends_on:
       - backend
 volumes:

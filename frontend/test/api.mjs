@@ -30,7 +30,7 @@ test('CT001–CT018, CT020–CT021, CT026–CT028 e CT030 via API com MySQL', as
     }
     const resposta = await fetch(base + '/api' + path, { method, headers, body });
     for (const valor of resposta.headers.getSetCookie()) {
-      if (valor.startsWith('JSESSIONID=')) cookie = valor.split(';')[0];
+      if (/^(JSESSIONID|FOLHA_MODERNA_SESSION)=/.test(valor)) cookie = valor.split(';')[0];
     }
     assert.equal(resposta.status, status, method + ' ' + path);
     if (status === 200 || status === 201) return resposta.json();
@@ -91,8 +91,11 @@ test('CT001–CT018, CT020–CT021, CT026–CT028 e CT030 via API com MySQL', as
 
     const rotaBruno = '/colaboradores/' + bruno.id;
     await requisitar(rotaBruno, 200, { method: 'PUT', csrf: true, data: { ...comissao, vendas: 20000 } });
-    await requisitar(rotaBruno, 400, { method: 'PUT', csrf: true, data: { ...comissao, salarioBase: -1 } });
     assert.equal((await requisitar('/folha?id=' + bruno.id, 200)).total, '4000.00');
+    await requisitar('/colaboradores/' + ana.id, 400, { method: 'PUT', csrf: true, data: { ...padrao, salarioBase: -1 } });
+    const anaPreservada = (await requisitar('/colaboradores', 200)).find(c => c.id === ana.id);
+    assert.equal(anaPreservada.salarioBase, '2000.00');
+    assert.equal(anaPreservada.salarioFinal, '2000.00');
     await requisitar('/colaboradores/' + ana.id, 204, { method: 'DELETE', csrf: true });
     criados.delete(ana.id);
     assert.ok(!(await requisitar('/colaboradores', 200)).some(c => c.id === ana.id));

@@ -23,7 +23,8 @@ public class Seguranca {
     }
 
     @Bean
-    SecurityFilterChain filtros(HttpSecurity http) throws Exception {
+    SecurityFilterChain filtros(HttpSecurity http,
+                                @Value("${server.servlet.session.cookie.name:JSESSIONID}") String cookieSessao) throws Exception {
         return http
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/csrf", "/api/login").permitAll()
@@ -36,7 +37,7 @@ public class Seguranca {
                 .successHandler((req, res, auth) -> res.setStatus(204))
                 .failureHandler((req, res, ex) -> res.setStatus(401)))
             .logout(logout -> logout.logoutUrl("/api/logout")
-                .deleteCookies("JSESSIONID")
+                .deleteCookies(cookieSessao)
                 .logoutSuccessHandler((req, res, auth) -> res.setStatus(204)))
             .build();
     }
