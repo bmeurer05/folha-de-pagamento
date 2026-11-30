@@ -29,3 +29,9 @@ A comissão padrão é de 5% e uma comissão explícita de 0% é válida. Quanti
 Em `backend`, execute `mvn test` para verificar as regras de cálculo. Em `frontend`, execute `npm run build` para compilar a interface.
 
 Para o teste de integração, inicie uma instância com banco MySQL exclusivo para testes, exporte `ADMIN_PASSWORD` e, se necessário, `ADMIN_USER` e `FOLHA_URL`. Em `frontend`, execute `node --test test/api.mjs`. O teste cadastra registros fictícios, verifica autenticação, validação, manutenção e emissão, e remove os registros que criou. Os casos de teste de aceitação CT001 a CT032 estão em [Requisitos](doc/requisitos.md#88-especificação-de-casos-de-teste).
+
+Para repetir as verificações no navegador, use uma instância descartável com banco vazio. Configure `FOLHA_URL`, `ADMIN_PASSWORD`, `CHROME_BIN` (caminho do executável do Chrome) e, se necessário, `ADMIN_USER`. Na raiz, execute `node frontend/test/interface.mjs`. O teste deixa dados fictícios na instância descartável.
+
+Para verificar persistência e desempenho em outra instância descartável com banco vazio, execute `node frontend/test/operacao.mjs preparar`, reinicie somente o backend dessa instância, aguarde a API responder e execute `node frontend/test/operacao.mjs persistencia` e `node frontend/test/operacao.mjs desempenho`. Use as mesmas variáveis de URL e credenciais.
+
+Para a matriz de compatibilidade, instale o Playwright em um diretório de ferramentas, com Chrome e o Firefox do Playwright disponíveis em cada ambiente. Além da URL e das credenciais de teste, configure `PLAYWRIGHT_MODULE` com o caminho absoluto de `playwright/index.mjs` e execute `node frontend/test/compatibilidade.mjs` em Windows e Linux. Cada navegador cria um colaborador fictício na instância descartável.
