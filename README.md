@@ -39,3 +39,5 @@ Use instâncias descartáveis com volumes separados para os testes adicionais. Q
 - Compatibilidade: instale o Playwright 1.58.2 em um diretório de ferramentas e disponibilize Chrome e Firefox do Playwright em cada sistema. Configure `PLAYWRIGHT_MODULE` com o caminho absoluto de `playwright/index.mjs` e execute `node frontend/test/compatibilidade.mjs` em Windows e Linux.
 
 Os dados fictícios das suítes de interface, operação e compatibilidade ficam no banco descartável. Consulte o [relatório de migração](doc/relatorio-migracao-moderna.md) para os resultados por caso.
+
+O [relatório final de qualidade](doc/relatorio-final.md) reúne os manuais, as evidências de execução e o termo de homologação.

@@ -2,3 +2,7 @@ node_modules/
 dist/
 target/
 .env
+.env.*
+!.env.example
+/integracao-api.txt
+/integracao-persistencia.txt
