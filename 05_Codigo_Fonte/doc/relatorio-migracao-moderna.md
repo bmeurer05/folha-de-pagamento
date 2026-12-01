@@ -92,7 +92,7 @@ O ensaio de desempenho usou o cliente Node.js 24.21.0 em Windows build 26300, na
 | Consulta | 30/30 | 7,2 ms | 9,5 ms | 9,6 ms |
 | Cálculo | 30/30 | 5,5 ms | 7,4 ms | 15,8 ms |
 
-O resultado de desempenho se aplica ao cenário local descrito. A conferência do relatório impresso se limitou à folha na interface. O aceite formal da equipe continua sendo uma etapa de homologação.
+O resultado de desempenho se aplica ao cenário local descrito. A conferência do relatório impresso se limitou à folha na interface.
 
 ## Integridade do diretório clássico
 

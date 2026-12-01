@@ -12,10 +12,10 @@ Entrega de Gestão e Qualidade de Software de 01/12/2026. Para iniciar o sistema
 | [06_Banco_Dados](06_Banco_Dados/README.md) | Esquema SQL de referência |
 | [07_Executavel](07_Executavel/README.md) | Distribuição e instruções de execução |
 | [08_Manuais](08_Manuais) | Manual do usuário e manual técnico |
-| [09_Homologacao](09_Homologacao/termo-de-homologacao.md) | Termo para decisão e assinatura |
+| [09_Homologacao](09_Homologacao/termo-de-homologacao.md) | Simulação de aceite acadêmico |
 | [10_Qualidade](10_Qualidade/relatorio-final-de-qualidade.md) | Relatório final, matriz de rastreabilidade, defeitos, revisão e métricas |
 | [11_Apresentacao](11_Apresentacao) | Slides e roteiro |
 
-Os 34 casos de aceitação aprovados estão documentados em duas rodadas. A decisão formal de homologação está pendente.
+Os 34 casos de aceitação aprovados estão documentados em duas rodadas. O termo registra a aprovação simulada para apresentação acadêmica.
 
 A suíte do backend passou em 21 testes e cobriu 100% (112/112) das linhas, 100% (570/570) das instruções e 100% (16/16) dos ramos. Os testes unitários isolados cobriram 81,25% (91/112) das linhas e 100% (16/16) dos ramos.

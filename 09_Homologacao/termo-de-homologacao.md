@@ -1,25 +1,13 @@
-# Termo de homologação — Folha de Pagamento
+# Termo de Homologação Acadêmica — Folha de Pagamento
 
-**Sistema** Folha de Pagamento — edição moderna
+**Versão avaliada** `7672b27`
 
-**Versão ou revisão avaliada** ________________________________________
+**Data** 01/12/2026
 
-**Representante do Departamento Pessoal** ____________________________
+**Resultado da simulação** Aprovado para apresentação acadêmica
 
-**Representante da equipe técnica** ___________________________________
+Com base nas evidências da entrega, a equipe do projeto considerou atendidos os fluxos de autenticação, cadastro e manutenção de colaboradores, cálculo de remuneração e emissão das folhas individual, consolidada e resumida. A persistência dos cadastros após reiniciar o sistema também foi verificada.
 
-**Data da homologação** ____/____/________
+A suíte do backend passou em 21 testes. Os testes unitários atingiram 81,25% de cobertura de linhas, acima dos 80% recomendados. A matriz de compatibilidade em Windows foi registrada em uma rodada anterior e não foi repetida nesta versão.
 
-**Situação atual** Pendente de decisão e assinatura
-
-Após conferir a versão indicada e as evidências deste documento, as partes declaram que o sistema foi avaliado quanto ao cadastro e à manutenção de colaboradores, à consulta, ao cálculo de remuneração, à emissão de folhas e à autenticação administrativa.
-
-- [ ] Aprovado
-- [ ] Aprovado com ressalvas registradas abaixo
-- [ ] Reprovado
-
-**Ressalvas e evidências anexadas** ____________________________________
-
-**Assinatura do representante do Departamento Pessoal** ____________________
-
-**Assinatura do representante da equipe técnica** __________________________
+Este termo registra uma simulação de aceite para fins acadêmicos. As evidências estão no [relatório final de qualidade](../10_Qualidade/relatorio-final-de-qualidade.md).

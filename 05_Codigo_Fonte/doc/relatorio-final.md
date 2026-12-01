@@ -120,7 +120,6 @@ No ensaio local, o P95 foi de **18,2 ms** para cadastro, **9,5 ms** para consult
 | As validações de matrícula e nome precisavam cobrir operações de cadastro e alteração. | Regras na interface e na API, com CT033 e CT034. | Verificar também os valores persistidos após uma rejeição. |
 | A documentação histórica contém matrículas anteriores à regra de seis dígitos. | Registrada a diferença entre rodada de referência e validação complementar. | Vincular relatório, massa de teste e versão do código na mesma execução. |
 | A meta de cobertura carece de evidência. | Pendência registrada no relatório final. | Instrumentar cobertura do backend, arquivar o relatório e registrar o denominador medido. |
-| A entrega ainda carece de aceite formal. | O termo de homologação está disponível na seção 6.11. | Registrar a decisão e colher as assinaturas. |
 
 ## 6.9 Manual do usuário
 
@@ -170,31 +169,9 @@ A tabela `colaborador` tem chave primária `id` gerada pelo banco e restrição 
 
 Para diagnosticar a execução, use `docker compose ps` e `docker compose logs backend db frontend` na pasta que contém o Compose. Para acessar o console SQL, use `docker compose exec db mysql -u folha -p folha` e informe `DB_PASSWORD` quando solicitado. Faça backup lógico antes de trocar o MySQL ou modificar o esquema. Preserve o volume ao atualizar a aplicação e valide a restauração em uma instância isolada. Para mudanças no cálculo, execute JUnit e as suítes de integração relacionadas antes de registrar a versão da entrega.
 
-## 6.11 Termo de homologação
+## 6.11 Homologação acadêmica
 
-**Sistema** Folha de Pagamento — edição moderna
-
-**Versão ou revisão avaliada** ________________________________________
-
-**Representante do Departamento Pessoal** ____________________________
-
-**Representante da equipe técnica** ___________________________________
-
-**Data da homologação** ____/____/________
-
-**Situação atual** Pendente de decisão e assinatura
-
-Após conferir a versão indicada e as evidências deste documento, as partes declaram que o sistema foi avaliado quanto ao cadastro e à manutenção de colaboradores, à consulta, ao cálculo de remuneração, à emissão de folhas e à autenticação administrativa.
-
-- [ ] Aprovado
-- [ ] Aprovado com ressalvas registradas abaixo
-- [ ] Reprovado
-
-**Ressalvas e evidências anexadas** ____________________________________
-
-**Assinatura do representante do Departamento Pessoal** ____________________
-
-**Assinatura do representante da equipe técnica** __________________________
+O [termo de homologação acadêmica](../../09_Homologacao/termo-de-homologacao.md) registra a aprovação simulada para apresentação da versão `7672b27`.
 
 ## 6.12 Relatório final de qualidade
 
@@ -233,4 +210,4 @@ As regras RN001–RN014 estão vinculadas aos casos nas seções 6.5 e 8.8 da [e
 
 ### Conclusão
 
-Os relatos registram aprovação dos fluxos funcionais, das sete execuções unitárias e dos cenários de persistência, compatibilidade e desempenho no ambiente descrito. Os resultados foram consolidados a partir dos registros do projeto. Em 01/12/2026, as execuções locais de [testes unitários](evidencias/testes-unitarios.txt), [integração da API](evidencias/integracao-api.txt) e [persistência após reinício](evidencias/integracao-persistencia.txt) confirmaram os resultados desses testes. Permanecem pendentes a medição de cobertura, uma rodada única com o conjunto atual de 34 cenários e a decisão formal de homologação.
+Os relatos registram aprovação dos fluxos funcionais, das sete execuções unitárias e dos cenários de persistência, compatibilidade e desempenho no ambiente descrito. Os resultados foram consolidados a partir dos registros do projeto. Em 01/12/2026, as execuções locais de [testes unitários](evidencias/testes-unitarios.txt), [integração da API](evidencias/integracao-api.txt) e [persistência após reinício](evidencias/integracao-persistencia.txt) confirmaram os resultados desses testes. Permanecem pendentes a medição de cobertura, e uma rodada única com o conjunto atual de 34 cenários.

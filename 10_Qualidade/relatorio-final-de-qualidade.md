@@ -126,7 +126,6 @@ No ensaio local, o P95 foi de **18,2 ms** para cadastro, **9,5 ms** para consult
 | As validações de matrícula e nome precisavam cobrir operações de cadastro e alteração. | Regras na interface e na API, com CT033 e CT034. | Verificar também os valores persistidos após uma rejeição. |
 | A documentação histórica contém matrículas anteriores à regra de seis dígitos. | Registrada a diferença entre rodada de referência e validação complementar. | Vincular relatório, massa de teste e versão do código na mesma execução. |
 | A cobertura precisava ser medida. | JaCoCo integrado ao Maven e relatório arquivado. | Acompanhar linhas e ramos a cada revisão. |
-| A entrega ainda carece de aceite formal. | O [termo de homologação](../09_Homologacao/termo-de-homologacao.md) está disponível para assinatura. | Registrar a decisão e colher as assinaturas. |
 | A suíte de interface selecionava a primeira aba devolvida pelo Chromium. | O teste passou a aguardar a aba de teste. | Identificar a aba pelo tipo e pela URL antes de navegar. |
 | O npm sinalizou a versão do Vite na instalação. | A versão foi atualizada e a auditoria reexecutada. | Anexar a auditoria de dependências à evidência do build. |
 
@@ -178,31 +177,9 @@ A tabela `colaborador` tem chave primária `id` gerada pelo banco e restrição 
 
 Para diagnosticar a execução, use `docker compose ps` e `docker compose logs backend db frontend` na pasta que contém o Compose. Para acessar o console SQL, use `docker compose exec db mysql -u folha -p folha` e informe `DB_PASSWORD` quando solicitado. Faça backup lógico antes de trocar o MySQL ou modificar o esquema. Preserve o volume ao atualizar a aplicação e valide a restauração em uma instância isolada. Para mudanças no cálculo, execute JUnit e as suítes de integração relacionadas antes de registrar a versão da entrega.
 
-## 6.11 Termo de homologação
+## 6.11 Homologação acadêmica
 
-**Sistema** Folha de Pagamento — edição moderna
-
-**Versão ou revisão avaliada** ________________________________________
-
-**Representante do Departamento Pessoal** ____________________________
-
-**Representante da equipe técnica** ___________________________________
-
-**Data da homologação** ____/____/________
-
-**Situação atual** Pendente de decisão e assinatura
-
-Após conferir a versão indicada e as evidências deste documento, as partes declaram que o sistema foi avaliado quanto ao cadastro e à manutenção de colaboradores, à consulta, ao cálculo de remuneração, à emissão de folhas e à autenticação administrativa.
-
-- [ ] Aprovado
-- [ ] Aprovado com ressalvas registradas abaixo
-- [ ] Reprovado
-
-**Ressalvas e evidências anexadas** ____________________________________
-
-**Assinatura do representante do Departamento Pessoal** ____________________
-
-**Assinatura do representante da equipe técnica** __________________________
+O [termo de homologação acadêmica](../09_Homologacao/termo-de-homologacao.md) registra a aprovação simulada para apresentação da versão `7672b27`.
 
 ## 6.12 Relatório final de qualidade
 
@@ -258,4 +235,4 @@ Os procedimentos completos estão na [especificação](../01_Requisitos/requisit
 
 ### Conclusão
 
-A entrega passou em 18 testes unitários, 3 de integração e nas suítes locais de API e interface. Os ensaios com MariaDB descartável confirmaram persistência após reiniciar o backend e 90 de 90 operações em até 2 segundos. A cobertura de linhas do backend foi de 81,25% (91/112) com os unitários e 100% (112/112) na medição combinada. Os 34 cenários de aceitação estão aprovados nos registros históricos. A validação conjunta dos 34 cenários na versão empacotada, incluindo a matriz de compatibilidade em Windows, e a decisão formal de homologação seguem pendentes.
+A entrega passou em 18 testes unitários, 3 de integração e nas suítes locais de API e interface. Os ensaios com MariaDB descartável confirmaram persistência após reiniciar o backend e 90 de 90 operações em até 2 segundos. A cobertura de linhas do backend foi de 81,25% (91/112) com os unitários e 100% (112/112) na medição combinada. Os 34 cenários de aceitação estão aprovados nos registros históricos. A validação conjunta dos 34 cenários na versão empacotada, incluindo a matriz de compatibilidade em Windows, segue pendente.
