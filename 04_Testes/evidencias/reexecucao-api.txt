@@ -1,7 +1,7 @@
 01/12/2026 | Node 24.14.0, JDK 21, Spring Boot 3.5.16, MariaDB 10.11.18 e Vite Preview
 A legenda da suíte de API menciona MySQL. Nesta rodada, o banco descartável foi MariaDB.
 CT033 e CT034: criação e alteração inválidas rejeitadas; zeros iniciais e acentos preservados.
-✔ CT001–CT018, CT020–CT021, CT026–CT028, CT030, CT033 e CT034 via API com MySQL (1168.547494ms)
+✔ CT001–CT018, CT020–CT021, CT026–CT028, CT030, CT033 e CT034 via API com MySQL (1187.327545ms)
 ℹ tests 1
 ℹ suites 0
 ℹ pass 1
@@ -9,4 +9,4 @@ CT033 e CT034: criação e alteração inválidas rejeitadas; zeros iniciais e a
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 1227.863916
+ℹ duration_ms 1246.846792

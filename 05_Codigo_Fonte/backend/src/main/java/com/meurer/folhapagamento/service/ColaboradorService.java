@@ -1,9 +1,11 @@
 package com.meurer.folhapagamento.service;
 
 import com.meurer.folhapagamento.model.Colaborador;
+import com.meurer.folhapagamento.model.Tipo;
 import com.meurer.folhapagamento.repository.ColaboradorRepository;
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Objects;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -40,12 +42,13 @@ public class ColaboradorService {
             colaborador = buscar(id);
             colaborador.atualizar(matricula, nome, dados.tipo(), dados.salarioBase());
         }
-        switch (dados.tipo()) {
-            case PADRAO -> {}
-            case COMISSIONADO -> colaborador.definirComissao(
+        Tipo tipo = Objects.requireNonNull(dados.tipo());
+        if (tipo == Tipo.COMISSIONADO) {
+            colaborador.definirComissao(
                 obrigatorio(dados.vendas(), "Informe o valor das vendas."),
                 dados.comissao() == null ? COMISSAO_PADRAO : dados.comissao());
-            case PRODUCAO -> colaborador.definirProducao(
+        } else if (tipo == Tipo.PRODUCAO) {
+            colaborador.definirProducao(
                 obrigatorio(dados.quantidade(), "Informe a quantidade produzida."),
                 obrigatorio(dados.valorUnidade(), "Informe o valor por unidade."));
         }

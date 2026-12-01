@@ -27,6 +27,16 @@ class ColaboradorServiceTest {
     }
 
     @Test
+    void mantemSomenteOSalarioBaseNaCategoriaPadrao() {
+        var colaborador = servico.salvar(null,
+            new DadosColaborador("010001", "Ana", Tipo.PADRAO, base, null, null, null, null));
+
+        assertEquals(base, colaborador.getSalarioFinal());
+        assertNull(colaborador.getVendas());
+        assertNull(colaborador.getQuantidade());
+    }
+
+    @Test
     void aplicaComissaoPadraoEPreservaPercentualZero() {
         var vendas = new BigDecimal("10000.00");
         var comissaoPadrao = servico.salvar(null,

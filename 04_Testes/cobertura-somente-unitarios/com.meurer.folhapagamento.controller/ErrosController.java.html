@@ -10,29 +10,29 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 @RestControllerAdvice
-<span class="nc" id="L13">public class ErrosController {</span>
+<span class="fc" id="L13">public class ErrosController {</span>
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public Map&lt;String, String&gt; validacao(MethodArgumentNotValidException erro) {
-<span class="nc" id="L17">        var campo = erro.getBindingResult().getFieldError();</span>
-<span class="nc" id="L18">        return Map.of(&quot;mensagem&quot;, campo.getField() + &quot;: &quot; + campo.getDefaultMessage());</span>
+<span class="fc" id="L17">        var campo = erro.getBindingResult().getFieldError();</span>
+<span class="fc" id="L18">        return Map.of(&quot;mensagem&quot;, campo.getField() + &quot;: &quot; + campo.getDefaultMessage());</span>
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public Map&lt;String, String&gt; formato() {
-<span class="nc" id="L24">        return Map.of(&quot;mensagem&quot;, &quot;Confira o formato dos dados informados.&quot;);</span>
+<span class="fc" id="L24">        return Map.of(&quot;mensagem&quot;, &quot;Confira o formato dos dados informados.&quot;);</span>
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
     public Map&lt;String, String&gt; duplicidade() {
-<span class="nc" id="L30">        return Map.of(&quot;mensagem&quot;, &quot;Já existe um colaborador com esta matrícula.&quot;);</span>
+<span class="fc" id="L30">        return Map.of(&quot;mensagem&quot;, &quot;Já existe um colaborador com esta matrícula.&quot;);</span>
     }
 
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity&lt;Map&lt;String, String&gt;&gt; negocio(ResponseStatusException erro) {
-<span class="nc" id="L35">        return ResponseEntity.status(erro.getStatusCode()).body(Map.of(&quot;mensagem&quot;, erro.getReason()));</span>
+<span class="fc" id="L35">        return ResponseEntity.status(erro.getStatusCode()).body(Map.of(&quot;mensagem&quot;, erro.getReason()));</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

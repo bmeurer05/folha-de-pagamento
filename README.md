@@ -18,4 +18,4 @@ Entrega de Gestão e Qualidade de Software de 01/12/2026. Para iniciar o sistema
 
 Os 34 casos de aceitação aprovados estão documentados em duas rodadas. A decisão formal de homologação está pendente.
 
-A suíte do backend passou em 16 testes e cobriu 100% (111/111) das linhas. Os testes unitários isolados cobriram 62,16% (69/111) das linhas.
+A suíte do backend passou em 21 testes e cobriu 100% (112/112) das linhas, 100% (570/570) das instruções e 100% (16/16) dos ramos. Os testes unitários isolados cobriram 81,25% (91/112) das linhas e 100% (16/16) dos ramos.

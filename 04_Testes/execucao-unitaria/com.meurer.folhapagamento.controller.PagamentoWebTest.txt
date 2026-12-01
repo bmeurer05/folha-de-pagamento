@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: com.meurer.folhapagamento.controller.PagamentoWebTest
 -------------------------------------------------------------------------------
-Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.842 s -- in com.meurer.folhapagamento.controller.PagamentoWebTest
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.941 s -- in com.meurer.folhapagamento.controller.PagamentoWebTest

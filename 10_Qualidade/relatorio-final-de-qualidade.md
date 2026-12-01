@@ -32,7 +32,7 @@ A suíte original [RemuneracaoTest.java](../05_Codigo_Fonte/backend/src/test/jav
 | Comissão | 4 | Limites de 0% e 100% e arredondamento em torno de meio centavo |
 | Produção | 2 | Quantidade zero e valor unitário zero mantêm o salário base |
 
-Na execução com `mvn clean verify`, passaram 13 testes unitários e 3 de integração. Os unitários cobriram 62,16% (69/111) das linhas do backend. A medição combinada cobriu 100% (111/111) das linhas, 100% (566/566) das instruções e 93,75% (15/16) dos ramos. Consulte o [relatório combinado](../04_Testes/cobertura-jacoco/index.html), o [relatório dos unitários](../04_Testes/cobertura-somente-unitarios/index.html) e as [saídas do Surefire](../04_Testes/execucao-unitaria).
+Na execução com `mvn clean verify`, passaram 18 testes unitários e 3 de integração. Os testes unitários cobriram 81,25% (91/112) das linhas do backend e 100% (16/16) dos ramos. A medição combinada cobriu 100% (112/112) das linhas, 100% (570/570) das instruções e 100% (16/16) dos ramos. Consulte o [relatório combinado](../04_Testes/cobertura-jacoco/index.html), o [relatório dos unitários](../04_Testes/cobertura-somente-unitarios/index.html) e as [saídas do Surefire](../04_Testes/execucao-unitaria).
 
 ## 6.4 Testes de integração
 
@@ -105,10 +105,10 @@ Severidade e prioridade abaixo foram atribuídas nesta consolidação. O status 
 
 | Indicador | Resultado | Base |
 | --- | --- | --- |
-| Testes unitários | 13/13 aprovados | JUnit, incluindo cálculo, serviço e validação das credenciais administrativas |
+| Testes unitários | 18/18 aprovados | Cálculo, serviço, controladores e credenciais administrativas |
 | Integração Java | 3/3 aprovados | Dois testes MVC e um teste com JPA e H2 |
-| Cobertura só com testes unitários | 62,16% (69/111) das linhas | JaCoCo sobre o backend Java. Abaixo dos 80% recomendados. |
-| Cobertura com unitários e integração | Linhas 100% (111/111). Instruções 100% (566/566). Ramos 93,75% (15/16). | JaCoCo sobre o mesmo código. A cobertura combinada ultrapassou a meta de 80% de linhas. |
+| Cobertura só com testes unitários | Linhas 81,25% (91/112). Ramos 100% (16/16). | JaCoCo sobre o backend Java. A meta recomendada de 80% de linhas foi atingida. |
+| Cobertura com unitários e integração | Linhas 100% (112/112). Instruções 100% (570/570). Ramos 100% (16/16). | JaCoCo sobre o backend Java. |
 | Aceitação | 34/34 aprovados nos relatos | 32 da rodada de referência e 2 da validação complementar |
 | Requisitos funcionais | 16/16 com evidência nos casos registrados | Matriz da seção 6.12 |
 | Requisitos não funcionais | 7 com evidência de execução, 3 com avaliação qualitativa | Matriz da seção 6.12 |
@@ -258,4 +258,4 @@ Os procedimentos completos estão na [especificação](../01_Requisitos/requisit
 
 ### Conclusão
 
-A entrega passou em 13 testes unitários, 3 de integração e nas suítes locais de API e interface. Os ensaios com MariaDB descartável confirmaram persistência após reiniciar o backend e 90 de 90 operações em até 2 segundos. A cobertura de linhas do backend foi de 62,16% (69/111) com os unitários e 100% (111/111) na medição combinada. Os 34 cenários de aceitação estão aprovados nos registros históricos. A validação conjunta dos 34 cenários na versão empacotada, incluindo a matriz de compatibilidade em Windows, e a decisão formal de homologação seguem pendentes.
+A entrega passou em 18 testes unitários, 3 de integração e nas suítes locais de API e interface. Os ensaios com MariaDB descartável confirmaram persistência após reiniciar o backend e 90 de 90 operações em até 2 segundos. A cobertura de linhas do backend foi de 81,25% (91/112) com os unitários e 100% (112/112) na medição combinada. Os 34 cenários de aceitação estão aprovados nos registros históricos. A validação conjunta dos 34 cenários na versão empacotada, incluindo a matriz de compatibilidade em Windows, e a decisão formal de homologação seguem pendentes.

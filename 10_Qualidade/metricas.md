@@ -2,10 +2,10 @@
 
 | Indicador | Resultado | Base |
 | --- | --- | --- |
-| Testes unitários | 13/13 aprovados | JUnit, incluindo cálculo, serviço e validação das credenciais administrativas |
+| Testes unitários | 18/18 aprovados | Cálculo, serviço, controladores e credenciais administrativas |
 | Integração Java | 3/3 aprovados | Dois testes MVC e um teste com JPA e H2 |
-| Cobertura só com testes unitários | 62,16% (69/111) das linhas | JaCoCo sobre o backend Java. Abaixo dos 80% recomendados. |
-| Cobertura com unitários e integração | Linhas 100% (111/111). Instruções 100% (566/566). Ramos 93,75% (15/16). | JaCoCo sobre o mesmo código. A cobertura combinada ultrapassou a meta de 80% de linhas. |
+| Cobertura só com testes unitários | Linhas 81,25% (91/112). Ramos 100% (16/16). | JaCoCo sobre o backend Java. A meta recomendada de 80% de linhas foi atingida. |
+| Cobertura com unitários e integração | Linhas 100% (112/112). Instruções 100% (570/570). Ramos 100% (16/16). | JaCoCo sobre o backend Java. |
 | Aceitação | 34/34 aprovados nos relatos | 32 da rodada de referência e 2 da validação complementar |
 | Requisitos funcionais | 16/16 com evidência nos casos registrados | Matriz da seção 6.12 |
 | Requisitos não funcionais | 7 com evidência de execução, 3 com avaliação qualitativa | Matriz da seção 6.12 |
