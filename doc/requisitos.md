@@ -132,15 +132,17 @@ Além do desenvolvimento do sistema, o seguinte projeto abrangerá atividades re
 | **RN010** | Remuneração Padrão | A remuneração será igual ao salário base |
 | **RN011** | Remuneração Comissionada | A remuneração será igual ao salário base acrescido do valor das vendas multiplicado pelo percentual de comissão dividido por 100. Dada pela expressão: <br>$\text{SalárioBase} + (\text{ValorVenda} \times \frac{\text{Comissão}}{100})$ |
 | **RN012** | Remuneração por Produção | A remuneração será igual ao salário base acrescido da quantidade produzida multiplicada pelo valor pago por unidade. Dada pela expressão: <br> $\text{Salário Base} + \text{Quantidade} \times \text{ValorUnidade}$ |
+| **RN013** | Formato da Matrícula | A matrícula deve ser composta por exatamente seis dígitos de 0 a 9. Zeros à esquerda são preservados. |
+| **RN014** | Formato do Nome | O nome deve conter apenas letras, inclusive acentuadas, e espaços entre palavras. |
 
 ## 5. Casos de uso (UC)
 
 | ID | Caso de uso | Requisitos relacionados |
 |:---|:------------|:------------------------|
 | **UC001** | Autenticar Administrador | RF016, RNF010 |
-| **UC002** | Cadastrar Colaborador | RF001, RF004, RF005, RF006, RN001–RN007, RN009 |
+| **UC002** | Cadastrar Colaborador | RF001, RF004, RF005, RF006, RN001–RN007, RN009, RN013–RN014 |
 | **UC003** | Consultar Colaboradores | RF007, RF012, RF010 |
-| **UC004** | Alterar Colaborador | RF002, RN001–RN007, RNF002, RNF007 |
+| **UC004** | Alterar Colaborador | RF002, RN001–RN007, RN013–RN014, RNF002, RNF007 |
 | **UC005** | Excluir Colaborador | RF002, RF003 |
 | **UC006** | Pesquisar Colaborador | RF008 |
 | **UC007** | Filtrar Colaboradores | RF009 |
@@ -428,7 +430,7 @@ A aprovação global dependerá dos critérios do PGQ.
 
 Os casos abaixo estão planejados e ainda não possuem resultado de execução. Salvo indicação contrária, a aplicação e o banco deverão estar disponíveis e o administrador autenticado. Cada caso utilizará uma base restaurada ou registros exclusivos para evitar interferência entre execuções.
 
-**Dados de referência:** colaborador padrão P001, salário base de R$ 2.000,00; comissionado C001, base de R$ 2.000,00, vendas de R$ 10.000,00 e comissão de 10%; por produção Q001, base de R$ 1.500,00, quantidade 100 e valor unitário de R$ 5,00. As remunerações esperadas são, respectivamente, R$ 2.000,00, R$ 3.000,00 e R$ 2.000,00; total de R$ 7.000,00.
+**Dados de referência:** colaborador padrão 020001, salário base de R$ 2.000,00; comissionado 010001, base de R$ 2.000,00, vendas de R$ 10.000,00 e comissão de 10%; por produção 030001, base de R$ 1.500,00, quantidade 100 e valor unitário de R$ 5,00. As remunerações esperadas são, respectivamente, R$ 2.000,00, R$ 3.000,00 e R$ 2.000,00; total de R$ 7.000,00.
 
 ### 8.8.1 Autenticação e cadastro
 
@@ -437,10 +439,10 @@ Os casos abaixo estão planejados e ainda não possuem resultado de execução. 
 | CT001 | Login válido — RF016, RNF010 | Administrador cadastrado; sem sessão ativa. | Informar usuário e senha corretos e entrar. | Autenticação aceita e funcionalidades administrativas acessíveis. |
 | CT002 | Login inválido — RF016, RNF010 | Sem sessão ativa. | Informar usuário válido e senha incorreta; tentar acessar funcionalidade protegida. | Login recusado e acesso administrativo bloqueado. |
 | CT003 | Acesso direto sem autenticação — RNF010 | Sem sessão ativa. | Acessar uma rota administrativa e enviar diretamente uma requisição de cadastro à API. | Interface exige autenticação; API rejeita a operação; nenhum registro criado. |
-| CT004 | Cadastro padrão — RF001, RF004, RN010 | Matrícula P001 inexistente. | Cadastrar P001, nome Ana, base 2.000 e categoria padrão; consultar. | Registro salvo com os dados informados e remuneração de R$ 2.000,00. |
-| CT005 | Cadastro comissionado — RF005, RF011, RN011 | Matrícula C001 inexistente. | Cadastrar C001, nome Bruno, base 2.000, vendas 10.000 e comissão 10%. | Registro salvo e remuneração de R$ 3.000,00. |
-| CT006 | Cadastro por produção — RF006, RF011, RN012 | Matrícula Q001 inexistente. | Cadastrar Q001, nome Carla, base 1.500, quantidade 100 e valor unitário 5. | Registro salvo e remuneração de R$ 2.000,00. |
-| CT007 | Matrícula duplicada — RN001, RNF002, RNF007 | P001 já cadastrado. | Tentar cadastrar outra pessoa com matrícula P001. | Operação rejeitada; registro original preservado; mensagem informa duplicidade. |
+| CT004 | Cadastro padrão — RF001, RF004, RN010 | Matrícula 020001 inexistente. | Cadastrar 020001, nome Ana, base 2.000 e categoria padrão; consultar. | Registro salvo com os dados informados e remuneração de R$ 2.000,00. |
+| CT005 | Cadastro comissionado — RF005, RF011, RN011 | Matrícula 010001 inexistente. | Cadastrar 010001, nome Bruno, base 2.000, vendas 10.000 e comissão 10%. | Registro salvo e remuneração de R$ 3.000,00. |
+| CT006 | Cadastro por produção — RF006, RF011, RN012 | Matrícula 030001 inexistente. | Cadastrar 030001, nome Carla, base 1.500, quantidade 100 e valor unitário 5. | Registro salvo e remuneração de R$ 2.000,00. |
+| CT007 | Matrícula duplicada — RN001, RNF002, RNF007 | 020001 já cadastrado. | Tentar cadastrar outra pessoa com matrícula 020001. | Operação rejeitada; registro original preservado; mensagem informa duplicidade. |
 | CT008 | Nome obrigatório — RN002, RNF002 | Matrícula nova e demais dados válidos. | Tentar salvar deixando o nome vazio. | Cadastro rejeitado e campo obrigatório indicado. |
 | CT009 | Salário negativo — RN003, RNF002 | Matrícula nova e demais dados válidos. | Informar salário base de -0,01 e salvar. | Operação rejeitada e nenhum registro criado. |
 | CT010 | Salário zero — RN003, RN010 | Matrícula nova; categoria padrão. | Cadastrar com salário base zero. | Cadastro aceito e remuneração de R$ 0,00. |
@@ -455,27 +457,29 @@ Os casos abaixo estão planejados e ainda não possuem resultado de execução. 
 
 | ID | Objetivo e rastreabilidade | Pré-condição e dados | Procedimento | Resultado esperado |
 |:---|:---------------------------|:---------------------|:-------------|:-------------------|
-| CT017 | Alteração e recálculo — RF002, RF011 | C001 com dados de referência. | Alterar vendas de 10.000 para 20.000; salvar e consultar novamente. | Dados persistidos e remuneração recalculada para R$ 4.000,00. |
-| CT018 | Validação na alteração — RF002, RN003, RNF007 | P001 com base 2.000. | Tentar alterar a base para -1 e consultar novamente. | Alteração rejeitada; base anterior de R$ 2.000,00 preservada. |
-| CT019 | Cancelamento da exclusão — RF003 | P001 cadastrado. | Solicitar exclusão e cancelar a confirmação. | Colaborador permanece cadastrado e aparece na consulta. |
-| CT020 | Exclusão confirmada — RF002, RF003 | P001 cadastrado. | Solicitar exclusão, confirmar e consultar a lista. | Registro excluído e ausente da lista e da folha atual gerada posteriormente. |
+| CT017 | Alteração e recálculo — RF002, RF011 | 010001 com dados de referência. | Alterar vendas de 10.000 para 20.000; salvar e consultar novamente. | Dados persistidos e remuneração recalculada para R$ 4.000,00. |
+| CT018 | Validação na alteração — RF002, RN003, RNF007 | 020001 com base 2.000. | Tentar alterar a base para -1 e consultar novamente. | Alteração rejeitada; base anterior de R$ 2.000,00 preservada. |
+| CT019 | Cancelamento da exclusão — RF003 | 020001 cadastrado. | Solicitar exclusão e cancelar a confirmação. | Colaborador permanece cadastrado e aparece na consulta. |
+| CT020 | Exclusão confirmada — RF002, RF003 | 020001 cadastrado. | Solicitar exclusão, confirmar e consultar a lista. | Registro excluído e ausente da lista e da folha atual gerada posteriormente. |
 | CT021 | Listagem — RF007 | Três colaboradores de referência cadastrados. | Abrir a consulta de colaboradores. | Os três aparecem com dados cadastrais e remuneratórios corretos. |
-| CT022 | Pesquisa por nome e matrícula — RF008 | Dados de referência cadastrados. | Pesquisar o nome exato Ana; depois a matrícula C001. | Cada busca retorna o colaborador correspondente. |
-| CT023 | Pesquisa sem resultados — RF008, RNF001 | Nenhum registro com matrícula X999. | Pesquisar X999. | Lista sem resultados e mensagem compreensível, sem erro de aplicação. |
+| CT022 | Pesquisa por nome e matrícula — RF008 | Dados de referência cadastrados. | Pesquisar o nome exato Ana; depois a matrícula 010001. | Cada busca retorna o colaborador correspondente. |
+| CT023 | Pesquisa sem resultados — RF008, RNF001 | Nenhum registro com matrícula 999999. | Pesquisar 999999. | Lista sem resultados e mensagem compreensível, sem erro de aplicação. |
 | CT024 | Filtro por categoria — RF009 | Dados de referência cadastrados. | Selecionar cada uma das três categorias, uma por vez. | Em cada seleção aparecem apenas os colaboradores da categoria escolhida. |
 | CT025 | Ordenação — RF010 | Dados de referência cadastrados. | Ordenar por nome, matrícula e salário final no sentido disponibilizado pela interface. | Nome e matrícula seguem a ordem correspondente; salário segue ordem numérica, mantendo empates sem exigir desempate não especificado. |
-| CT026 | Detalhamento da remuneração — RF012 | C001 e Q001 com dados de referência. | Abrir o detalhamento de cada colaborador. | C001 mostra base 2.000, vendas 10.000, comissão 10%, adicional 1.000 e total 3.000; Q001 mostra base 1.500, quantidade 100, valor 5, adicional 500 e total 2.000. |
+| CT026 | Detalhamento da remuneração — RF012 | 010001 e 030001 com dados de referência. | Abrir o detalhamento de cada colaborador. | 010001 mostra base 2.000, vendas 10.000, comissão 10%, adicional 1.000 e total 3.000; 030001 mostra base 1.500, quantidade 100, valor 5, adicional 500 e total 2.000. |
 
 ### 8.8.3 Folha, persistência e desempenho
 
 | ID | Objetivo e rastreabilidade | Pré-condição e dados | Procedimento | Resultado esperado |
 |:---|:---------------------------|:---------------------|:-------------|:-------------------|
-| CT027 | Folha individual — RF013, RF014 | Dados de referência cadastrados. | Selecionar C001 e emitir sua folha. | Documento ou visualização apresenta apenas C001, com matrícula, nome, categoria e remuneração de R$ 3.000,00. |
+| CT027 | Folha individual — RF013, RF014 | Dados de referência cadastrados. | Selecionar 010001 e emitir sua folha. | Documento ou visualização apresenta apenas 010001, com matrícula, nome, categoria e remuneração de R$ 3.000,00. |
 | CT028 | Folha consolidada e resumo — RF013–RF015 | Somente os três registros de referência na base. | Emitir a folha consolidada e consultar o resumo. | Os três registros são apresentados uma vez cada; folha e resumo totalizam R$ 7.000,00. |
-| CT029 | Persistência após reinicialização — RNF003, RNF007 | P001 cadastrado com base alterada para 2.500. | Reiniciar o backend sem limpar o banco; autenticar e consultar P001. | Dados permanecem disponíveis e remuneração é de R$ 2.500,00. |
+| CT029 | Persistência após reinicialização — RNF003, RNF007 | 020001 cadastrado com base alterada para 2.500. | Reiniciar o backend sem limpar o banco; autenticar e consultar 020001. | Dados permanecem disponíveis e remuneração é de R$ 2.500,00. |
 | CT030 | Produção sem adicional — RN006, RN007, RN012 | Base 1.500; matrículas novas. | Cadastrar quantidade zero e valor 5; em outro registro, quantidade 100 e valor zero. | Ambos aceitos e com remuneração de R$ 1.500,00. |
 | CT031 | Compatibilidade dos fluxos — RNF009 | Ambientes Windows, Linux e navegadores definidos no plano. | Em cada combinação, realizar login, cadastro, consulta e emissão da folha. | Fluxos concluídos, sem falhas que impeçam o uso; versões e evidências registradas por combinação. |
 | CT032 | Tempo de resposta — RNF005 | Cenário de desempenho do PGQ preparado e ambiente registrado. | Medir 30 execuções de cadastro, 30 de consulta e 30 de cálculo. | Em cada operação, pelo menos 29 das 30 medições ficam em até 2 segundos. Nenhuma resposta incorreta. Meta sujeita à confirmação da equipe. |
+| CT033 | Formato da matrícula — RN013, RNF002 | Administrador autenticado e demais campos válidos. | Tentar cadastrar com A12345, 1234 e 1234567 e alterar um cadastro para 12-345. Cadastrar com matrículas numéricas inéditas 123456 e 004001. | Os formatos inválidos são rejeitados e o cadastro anterior permanece. As matrículas de seis dígitos são aceitas e os zeros iniciais são preservados. |
+| CT034 | Formato do nome — RN014, RNF002 | Administrador autenticado e matrícula inédita para cadastro. | Tentar cadastrar e alterar um colaborador com o nome Ana 2. Cadastrar com o nome João da Silva. | O nome com número é rejeitado e o cadastro anterior permanece. O nome com letras acentuadas e espaços é aceito. |
 
 Para cada execução, registrar: **ID do caso, versão/commit, ambiente, data, responsável, resultado obtido, situação (aprovado/reprovado/bloqueado), evidência e ocorrência associada**. Nos casos com múltiplas tentativas, registrar cada resultado; o caso só será aprovado se todas passarem. A cobertura de usabilidade, manutenibilidade e extensibilidade será complementada pelos checklists de revisão do PGQ.
 
