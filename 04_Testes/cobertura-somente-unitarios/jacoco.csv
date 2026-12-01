@@ -11,4 +11,4 @@ folha-pagamento,com.meurer.folhapagamento,Aplicacao,8,0,0,0,3,0,2,0,2,0
 folha-pagamento,com.meurer.folhapagamento.controller,PagamentoController,33,0,0,0,8,0,6,0,6,0
 folha-pagamento,com.meurer.folhapagamento.controller,SessaoController,10,0,0,0,3,0,3,0,3,0
 folha-pagamento,com.meurer.folhapagamento.controller,ErrosController,32,0,0,0,6,0,5,0,5,0
-folha-pagamento,com.meurer.folhapagamento.config,Seguranca,134,0,4,0,21,0,14,0,12,0
+folha-pagamento,com.meurer.folhapagamento.config,Seguranca,120,14,1,3,18,3,11,3,10,2

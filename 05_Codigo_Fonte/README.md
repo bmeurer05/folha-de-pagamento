@@ -27,7 +27,7 @@ No Windows, inicie o Docker Desktop e abra o PowerShell na pasta que contém `co
 
 A comissão padrão é de 5% e uma comissão explícita de 0% é válida. Quantidade produzida é um número inteiro. Valores monetários e percentuais aceitam até duas casas decimais, e o adicional é arredondado para centavos pelo método de metade para cima. O total da folha é a soma das remunerações individuais arredondadas.
 
-Em `backend`, execute `mvn verify` para executar os testes unitários e de integração MVC, empacotar o JAR e gerar a cobertura JaCoCo em `target/site/jacoco/index.html`. Para medir somente a execução dos testes unitários, use `mvn clean verify "-Dtest=RemuneracaoTest,ColaboradorServiceTest"`. Nos dois relatórios, o denominador é todo o código Java de produção do backend. Em `frontend`, execute `npm run build` para compilar a interface.
+Em `backend`, execute `mvn verify` para executar os testes unitários e de integração, empacotar o JAR e gerar a cobertura JaCoCo em `target/site/jacoco/index.html`. Para medir somente a execução dos testes unitários, use `mvn clean verify "-Dtest=RemuneracaoTest,ColaboradorServiceTest,SegurancaTest"`. Nos dois relatórios, o denominador é todo o código Java de produção do backend. Em `frontend`, execute `npm run build` para compilar a interface.
 
 Para o teste de integração, inicie uma instância com banco MySQL exclusivo para testes, exporte `ADMIN_PASSWORD` e, se necessário, `ADMIN_USER` e `FOLHA_URL`. Em `frontend`, execute `node --test test/api.mjs`. O teste cadastra registros fictícios, verifica autenticação, validação, manutenção e emissão, e remove os registros que criou. Os casos de teste de aceitação CT001 a CT034 estão em [Requisitos](doc/requisitos.md#88-especificação-de-casos-de-teste).
 

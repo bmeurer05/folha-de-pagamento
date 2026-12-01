@@ -32,7 +32,7 @@ A suíte original [RemuneracaoTest.java](../05_Codigo_Fonte/backend/src/test/jav
 | Comissão | 4 | Limites de 0% e 100% e arredondamento em torno de meio centavo |
 | Produção | 2 | Quantidade zero e valor unitário zero mantêm o salário base |
 
-O [relatório da migração](../04_Testes/relatorio-migracao-moderna.md#resultados-individuais) registra **7 de 7 aprovados** em 30/11/2026. Para reproduzir, execute `mvn test` no diretório `backend` com Java e Maven disponíveis. O Maven gera a saída detalhada em `target/surefire-reports/`. A execução de 01/12/2026 confirmou 7 testes aprovados, sem falhas, erros ou testes ignorados. Consulte a [saída do Surefire](../04_Testes/evidencias/testes-unitarios.txt). A reexecução para a entrega com `mvn verify` registrou 13 execuções JUnit. São 11 testes unitários e 2 testes de integração MVC com repositório simulado. Somente os unitários cobriram 59,5% das linhas (66/111) e ficaram abaixo de 80%. Com a integração MVC, a cobertura sobre o mesmo código Java de produção foi a seguinte. Linhas 95,5% (106/111). Instruções 96,5% (546/566). Ramos 81,2% (13/16). A cobertura combinada ultrapassou a meta de 80% de linhas. Consulte o [relatório combinado](../04_Testes/cobertura-jacoco/index.html), o [relatório dos unitários](../04_Testes/cobertura-somente-unitarios/index.html) e as [saídas do Surefire](../04_Testes/execucao-unitaria).
+Na execução com `mvn clean verify`, passaram 13 testes unitários e 3 de integração. Os unitários cobriram 62,16% (69/111) das linhas do backend. A medição combinada cobriu 100% (111/111) das linhas, 100% (566/566) das instruções e 93,75% (15/16) dos ramos. Consulte o [relatório combinado](../04_Testes/cobertura-jacoco/index.html), o [relatório dos unitários](../04_Testes/cobertura-somente-unitarios/index.html) e as [saídas do Surefire](../04_Testes/execucao-unitaria).
 
 ## 6.4 Testes de integração
 
@@ -43,9 +43,9 @@ O [relatório da migração](../04_Testes/relatorio-migracao-moderna.md#resultad
 | [operacao.mjs](../05_Codigo_Fonte/frontend/test/operacao.mjs) | API, backend reiniciado e recriado, banco persistente e medições de resposta | Registro de R$ 2.500,00 preservado. As 90 operações ficaram abaixo de 2 segundos, tanto no histórico quanto na nova execução. |
 | [compatibilidade.mjs](../05_Codigo_Fonte/frontend/test/compatibilidade.mjs) | Navegador, proxy, API e banco no fluxo de login até emissão | Chrome e Firefox passaram em Windows e Ubuntu, em quatro combinações. |
 
-Execute as suítes em instância com banco descartável e use as variáveis e comandos do [README](../README.md#regras-e-validação). Com a instância isolada configurada, a suíte de API pode ser executada com `node --test frontend/test/api.mjs` na raiz da edição. A execução automatizada verificou a visualização da folha. O funcionamento da impressão e da opção de salvar em PDF pelo navegador foi confirmado pelo usuário em 01/12/2026.
+Execute as suítes em instância com banco descartável e use as variáveis e comandos do [README](../05_Codigo_Fonte/README.md#regras-e-validação). Com a instância isolada configurada, a suíte de API pode ser executada com `node --test frontend/test/api.mjs` na raiz da edição. A execução automatizada verificou a visualização da folha. O funcionamento da impressão e da opção de salvar em PDF pelo navegador foi confirmado pelo usuário em 01/12/2026.
 
-A suíte JUnit `PagamentoWebTest` integra Spring MVC, validação, autenticação, sessão, tratamento de erros e regras de negócio com repositório simulado. Na reexecução de ponta a ponta, a aplicação compilada foi servida pelo Vite Preview no Linux com JDK 21, Node.js 24 e MariaDB 10.11.18 descartável. Confira as saídas da [API](../04_Testes/evidencias/reexecucao-api.txt), da [interface no Chromium](../04_Testes/evidencias/reexecucao-interface.txt) e da [persistência e desempenho](../04_Testes/evidencias/reexecucao-operacao.txt). O histórico de MySQL, Docker Compose e compatibilidade Windows/Linux consta do [relatório de migração](../04_Testes/relatorio-migracao-moderna.md).
+A suíte JUnit `PagamentoWebTest` integra Spring MVC, validação, autenticação, sessão, tratamento de erros e regras de negócio com repositório simulado. A suíte `AplicacaoTest` chama o método principal pelo Spring Boot, autentica por HTTP simulado, altera um colaborador via API e recarrega o registro via JPA. O teste usa um banco H2 em memória. Na reexecução de ponta a ponta, a aplicação compilada foi servida pelo Vite Preview no Linux com JDK 21, Node.js 24 e MariaDB 10.11.18 descartável. Confira as saídas da [API](../04_Testes/evidencias/reexecucao-api.txt), da [interface no Chromium](../04_Testes/evidencias/reexecucao-interface.txt) e da [persistência e desempenho](../04_Testes/evidencias/reexecucao-operacao.txt). O histórico de MySQL, Docker Compose e compatibilidade Windows/Linux consta do [relatório de migração](../04_Testes/relatorio-migracao-moderna.md).
 
 ## 6.5 Testes de aceitação
 
@@ -105,10 +105,10 @@ Severidade e prioridade abaixo foram atribuídas nesta consolidação. O status 
 
 | Indicador | Resultado | Base |
 | --- | --- | --- |
-| Testes unitários | 11/11 aprovados | JUnit, incluindo cálculo e serviço com repositório simulado |
-| Integração MVC | 2/2 aprovados | Spring MVC, segurança, regras e contratos da API |
-| Cobertura só com testes unitários | 59,5% das linhas (66/111) | JaCoCo sobre o backend Java. Abaixo dos 80% recomendados. |
-| Cobertura com unitários e integração MVC | Linhas 95,5% (106/111). Instruções 96,5% (546/566). Ramos 81,2% (13/16). | JaCoCo sobre o mesmo código. A cobertura combinada ultrapassou a meta de 80% de linhas. |
+| Testes unitários | 13/13 aprovados | JUnit, incluindo cálculo, serviço e validação das credenciais administrativas |
+| Integração Java | 3/3 aprovados | Dois testes MVC e um teste com JPA e H2 |
+| Cobertura só com testes unitários | 62,16% (69/111) das linhas | JaCoCo sobre o backend Java. Abaixo dos 80% recomendados. |
+| Cobertura com unitários e integração | Linhas 100% (111/111). Instruções 100% (566/566). Ramos 93,75% (15/16). | JaCoCo sobre o mesmo código. A cobertura combinada ultrapassou a meta de 80% de linhas. |
 | Aceitação | 34/34 aprovados nos relatos | 32 da rodada de referência e 2 da validação complementar |
 | Requisitos funcionais | 16/16 com evidência nos casos registrados | Matriz da seção 6.12 |
 | Requisitos não funcionais | 7 com evidência de execução, 3 com avaliação qualitativa | Matriz da seção 6.12 |
@@ -258,4 +258,4 @@ Os procedimentos completos estão na [especificação](../01_Requisitos/requisit
 
 ### Conclusão
 
-A entrega passou em 11 testes unitários, 2 de integração MVC e nas suítes locais de API e interface. Os ensaios com MariaDB descartável confirmaram persistência após reiniciar o backend e 90 de 90 operações em até 2 segundos. A cobertura de linhas do backend foi de 59,5% com os unitários e 95,5% (106/111) na medição combinada. Os 34 cenários de aceitação estão aprovados nos registros históricos. A validação conjunta dos 34 cenários na versão empacotada, incluindo a matriz de compatibilidade em Windows, e a decisão formal de homologação seguem pendentes.
+A entrega passou em 13 testes unitários, 3 de integração e nas suítes locais de API e interface. Os ensaios com MariaDB descartável confirmaram persistência após reiniciar o backend e 90 de 90 operações em até 2 segundos. A cobertura de linhas do backend foi de 62,16% (69/111) com os unitários e 100% (111/111) na medição combinada. Os 34 cenários de aceitação estão aprovados nos registros históricos. A validação conjunta dos 34 cenários na versão empacotada, incluindo a matriz de compatibilidade em Windows, e a decisão formal de homologação seguem pendentes.

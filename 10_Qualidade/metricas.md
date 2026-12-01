@@ -2,10 +2,10 @@
 
 | Indicador | Resultado | Base |
 | --- | --- | --- |
-| Testes unitários | 11/11 aprovados | JUnit, incluindo cálculo e serviço com repositório simulado |
-| Integração MVC | 2/2 aprovados | Spring MVC, segurança, regras e contratos da API |
-| Cobertura só com testes unitários | 59,5% das linhas (66/111) | JaCoCo sobre o backend Java. Abaixo dos 80% recomendados. |
-| Cobertura com unitários e integração MVC | Linhas 95,5% (106/111). Instruções 96,5% (546/566). Ramos 81,2% (13/16). | JaCoCo sobre o mesmo código. A cobertura combinada ultrapassou a meta de 80% de linhas. |
+| Testes unitários | 13/13 aprovados | JUnit, incluindo cálculo, serviço e validação das credenciais administrativas |
+| Integração Java | 3/3 aprovados | Dois testes MVC e um teste com JPA e H2 |
+| Cobertura só com testes unitários | 62,16% (69/111) das linhas | JaCoCo sobre o backend Java. Abaixo dos 80% recomendados. |
+| Cobertura com unitários e integração | Linhas 100% (111/111). Instruções 100% (566/566). Ramos 93,75% (15/16). | JaCoCo sobre o mesmo código. A cobertura combinada ultrapassou a meta de 80% de linhas. |
 | Aceitação | 34/34 aprovados nos relatos | 32 da rodada de referência e 2 da validação complementar |
 | Requisitos funcionais | 16/16 com evidência nos casos registrados | Matriz da seção 6.12 |
 | Requisitos não funcionais | 7 com evidência de execução, 3 com avaliação qualitativa | Matriz da seção 6.12 |

@@ -18,4 +18,4 @@ Entrega de Gestão e Qualidade de Software de 01/12/2026. Para iniciar o sistema
 
 Os 34 casos de aceitação aprovados estão documentados em duas rodadas. A decisão formal de homologação está pendente.
 
-A cobertura combinada ultrapassou a meta de 80% de linhas. Somente com os testes unitários, a cobertura foi de 59,5% das linhas.
+A suíte do backend passou em 16 testes e cobriu 100% (111/111) das linhas. Os testes unitários isolados cobriram 62,16% (69/111) das linhas.
