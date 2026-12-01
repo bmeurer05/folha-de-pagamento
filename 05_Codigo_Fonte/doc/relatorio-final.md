@@ -1,4 +1,6 @@
-# Entregáveis de qualidade e operação — Folha de Pagamento
+# Registro histórico de qualidade — Folha de Pagamento
+
+Esta versão registra as verificações feitas antes da medição com JaCoCo. Os resultados da versão entregue estão no [relatório final de qualidade](../../10_Qualidade/relatorio-final-de-qualidade.md).
 
 **Data do documento** 01 de dezembro de 2026
 
@@ -43,7 +45,7 @@ O [relatório da migração](relatorio-migracao-moderna.md#resultados-individuai
 | [operacao.mjs](../frontend/test/operacao.mjs) | API, backend reiniciado e recriado, banco persistente e medições de resposta | Registro de R$ 2.500,00 preservado. As 90 operações ficaram abaixo de 2 segundos. |
 | [compatibilidade.mjs](../frontend/test/compatibilidade.mjs) | Navegador, proxy, API e banco no fluxo de login até emissão | Chrome e Firefox passaram em Windows e Ubuntu, em quatro combinações. |
 
-Execute as suítes em instância com banco descartável e use as variáveis e comandos do [README](../README.md#regras-e-validação). Com a instância isolada configurada, a suíte de API pode ser executada com `node --test frontend/test/api.mjs` na raiz da edição. A execução automatizada verificou a visualização da folha. O funcionamento da impressão e da opção de salvar em PDF pelo navegador foi confirmado pelo usuário em 01/12/2026.
+Execute as suítes em instância com banco descartável e use as variáveis e comandos do [README](../README.md#regras-e-validação). Com a instância isolada configurada, a suíte de API pode ser executada com `node --test frontend/test/api.mjs` na raiz da edição. A suíte de interface conferiu os dados e os valores exibidos nas folhas individual, consolidada e resumida. A impressão e a exportação em PDF ficaram fora dessa execução automatizada.
 
 ## 6.5 Testes de aceitação
 

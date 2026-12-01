@@ -2,7 +2,7 @@
 
 **Data do documento** 01 de dezembro de 2026
 
-**Edição avaliada** `folha-de-pagamento-design-moderno`
+**Versão do sistema avaliada** `7672b27` da branch `entrega`
 
 ## 6.1 Sistema implementado
 
@@ -24,13 +24,18 @@ No Compose, o MySQL cria o banco `folha` a partir de `MYSQL_DATABASE`. O Hiberna
 
 ## 6.3 Testes unitários
 
-A suíte original [RemuneracaoTest.java](../05_Codigo_Fonte/backend/src/test/java/com/meurer/folhapagamento/model/RemuneracaoTest.java) contém sete execuções JUnit.
+Os 18 testes unitários cobrem cálculo, serviço de colaboradores, controladores e configuração das credenciais.
 
 | Grupo | Execuções | Verificação |
 | --- | ---: | --- |
 | Remuneração e totalização | 1 | Três categorias e total de R$ 7.000,00 |
 | Comissão | 4 | Limites de 0% e 100% e arredondamento em torno de meio centavo |
 | Produção | 2 | Quantidade zero e valor unitário zero mantêm o salário base |
+| Serviço de colaboradores | 5 | Salário padrão, comissão, mudança de categoria, valor unitário obrigatório e emissão com exclusão |
+| Controladores | 3 | Encaminhamento ao serviço simulado, dados da sessão e respostas de erro |
+| Credenciais administrativas | 3 | Senha codificada, papel administrativo e rejeição de usuário ou senha em branco |
+
+O teste de delegação confere as chamadas ao serviço simulado. Os testes MVC e de integração com banco verificam as rotas com autenticação, validação e persistência.
 
 Na execução com `mvn clean verify`, passaram 18 testes unitários e 3 de integração. Os testes unitários cobriram 81,25% (91/112) das linhas do backend e 100% (16/16) dos ramos. A medição combinada cobriu 100% (112/112) das linhas, 100% (570/570) das instruções e 100% (16/16) dos ramos. Consulte o [relatório combinado](../04_Testes/cobertura-jacoco/index.html), o [relatório dos unitários](../04_Testes/cobertura-somente-unitarios/index.html) e as [saídas do Surefire](../04_Testes/execucao-unitaria).
 
@@ -43,7 +48,7 @@ Na execução com `mvn clean verify`, passaram 18 testes unitários e 3 de integ
 | [operacao.mjs](../05_Codigo_Fonte/frontend/test/operacao.mjs) | API, backend reiniciado e recriado, banco persistente e medições de resposta | Registro de R$ 2.500,00 preservado. As 90 operações ficaram abaixo de 2 segundos, tanto no histórico quanto na nova execução. |
 | [compatibilidade.mjs](../05_Codigo_Fonte/frontend/test/compatibilidade.mjs) | Navegador, proxy, API e banco no fluxo de login até emissão | Chrome e Firefox passaram em Windows e Ubuntu, em quatro combinações. |
 
-Execute as suítes em instância com banco descartável e use as variáveis e comandos do [README](../05_Codigo_Fonte/README.md#regras-e-validação). Com a instância isolada configurada, a suíte de API pode ser executada com `node --test frontend/test/api.mjs` na raiz da edição. A execução automatizada verificou a visualização da folha. O funcionamento da impressão e da opção de salvar em PDF pelo navegador foi confirmado pelo usuário em 01/12/2026.
+Execute as suítes em instância com banco descartável e use as variáveis e comandos do [README](../05_Codigo_Fonte/README.md#regras-e-validação). Com a instância isolada configurada, a suíte de API pode ser executada com `node --test frontend/test/api.mjs` na raiz da edição. A suíte de interface conferiu os dados e os valores exibidos nas folhas individual, consolidada e resumida. A impressão e a exportação em PDF ficaram fora dessa execução automatizada.
 
 A suíte JUnit `PagamentoWebTest` integra Spring MVC, validação, autenticação, sessão, tratamento de erros e regras de negócio com repositório simulado. A suíte `AplicacaoTest` chama o método principal pelo Spring Boot, autentica por HTTP simulado, altera um colaborador via API e recarrega o registro via JPA. O teste usa um banco H2 em memória. Na reexecução de ponta a ponta, a aplicação compilada foi servida pelo Vite Preview no Linux com JDK 21, Node.js 24 e MariaDB 10.11.18 descartável. Confira as saídas da [API](../04_Testes/evidencias/reexecucao-api.txt), da [interface no Chromium](../04_Testes/evidencias/reexecucao-interface.txt) e da [persistência e desempenho](../04_Testes/evidencias/reexecucao-operacao.txt). O histórico de MySQL, Docker Compose e compatibilidade Windows/Linux consta do [relatório de migração](../04_Testes/relatorio-migracao-moderna.md).
 
@@ -125,7 +130,7 @@ No ensaio local, o P95 foi de **18,2 ms** para cadastro, **9,5 ms** para consult
 | O endereço do backend podia mudar durante a operação. | Resolução dinâmica no proxy e teste de recriação. | Incluir recriação isolada de serviços no teste do ambiente. |
 | As validações de matrícula e nome precisavam cobrir operações de cadastro e alteração. | Regras na interface e na API, com CT033 e CT034. | Verificar também os valores persistidos após uma rejeição. |
 | A documentação histórica contém matrículas anteriores à regra de seis dígitos. | Registrada a diferença entre rodada de referência e validação complementar. | Vincular relatório, massa de teste e versão do código na mesma execução. |
-| A cobertura precisava ser medida. | JaCoCo integrado ao Maven e relatório arquivado. | Acompanhar linhas e ramos a cada revisão. |
+| Os testes de remuneração cobriam o cálculo, mas deixavam linhas da API e da inicialização sem executar. | Incluímos testes dos controladores, de credenciais e de persistência. | Medimos os unitários separadamente da suíte completa para conferir a meta de 80% de linhas. |
 | A suíte de interface selecionava a primeira aba devolvida pelo Chromium. | O teste passou a aguardar a aba de teste. | Identificar a aba pelo tipo e pela URL antes de navegar. |
 | O npm sinalizou a versão do Vite na instalação. | A versão foi atualizada e a auditoria reexecutada. | Anexar a auditoria de dependências à evidência do build. |
 
