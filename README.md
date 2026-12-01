@@ -14,7 +14,7 @@ Entrega de Gestão e Qualidade de Software de 01/12/2026. Para iniciar o sistema
 | [08_Manuais](08_Manuais) | Manual do usuário e manual técnico |
 | [09_Homologacao](09_Homologacao/termo-de-homologacao.md) | Simulação de aceite acadêmico |
 | [10_Qualidade](10_Qualidade/relatorio-final-de-qualidade.md) | Relatório final, matriz de rastreabilidade, defeitos, revisão e métricas |
-| [11_Apresentacao](11_Apresentacao) | Slides e roteiro |
+| [11_Apresentacao](11_Apresentacao/roteiro.md) | Roteiro da demonstração |
 
 Os 34 casos de aceitação aprovados estão documentados em duas rodadas. O termo registra a aprovação simulada para apresentação acadêmica.
 
