@@ -1,0 +1,10 @@
+CT033 e CT034: criação e alteração inválidas rejeitadas; zeros iniciais e acentos preservados.
+✔ CT001–CT018, CT020–CT021, CT026–CT028, CT030, CT033 e CT034 via API com MySQL (1221.9296ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1291.7942

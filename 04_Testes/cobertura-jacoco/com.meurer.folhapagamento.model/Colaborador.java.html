@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Colaborador.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">folha-pagamento</a> &gt; <a href="index.source.html" class="el_package">com.meurer.folhapagamento.model</a> &gt; <span class="el_source">Colaborador.java</span></div><h1>Colaborador.java</h1><pre class="source lang-java linenums">package com.meurer.folhapagamento.model;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
+@Entity
+@Table(uniqueConstraints = @UniqueConstraint(columnNames = &quot;matricula&quot;, name = &quot;uk_colaborador_matricula&quot;))
+public class Colaborador {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    @Column(nullable = false, length = 40)
+    private String matricula;
+    @Column(nullable = false, length = 160)
+    private String nome;
+    @Enumerated(EnumType.STRING) @Column(nullable = false)
+    private Tipo tipo;
+    @Column(nullable = false, precision = 17, scale = 2)
+    private BigDecimal salarioBase;
+    @Column(precision = 17, scale = 2)
+    private BigDecimal vendas;
+    @Column(precision = 5, scale = 2)
+    private BigDecimal comissao;
+    private Integer quantidade;
+    @Column(precision = 17, scale = 2)
+    private BigDecimal valorUnidade;
+
+<span class="nc" id="L29">    protected Colaborador() {}</span>
+
+<span class="fc" id="L31">    public Colaborador(String matricula, String nome, Tipo tipo, BigDecimal salarioBase) {</span>
+<span class="fc" id="L32">        atualizar(matricula, nome, tipo, salarioBase);</span>
+<span class="fc" id="L33">    }</span>
+
+    public void atualizar(String matricula, String nome, Tipo tipo, BigDecimal salarioBase) {
+<span class="fc" id="L36">        this.matricula = matricula;</span>
+<span class="fc" id="L37">        this.nome = nome;</span>
+<span class="fc" id="L38">        this.tipo = tipo;</span>
+<span class="fc" id="L39">        this.salarioBase = salarioBase;</span>
+<span class="fc" id="L40">        vendas = null;</span>
+<span class="fc" id="L41">        comissao = null;</span>
+<span class="fc" id="L42">        quantidade = null;</span>
+<span class="fc" id="L43">        valorUnidade = null;</span>
+<span class="fc" id="L44">    }</span>
+
+    public void definirComissao(BigDecimal vendas, BigDecimal comissao) {
+<span class="fc" id="L47">        this.vendas = vendas;</span>
+<span class="fc" id="L48">        this.comissao = comissao;</span>
+<span class="fc" id="L49">    }</span>
+
+    public void definirProducao(Integer quantidade, BigDecimal valorUnidade) {
+<span class="fc" id="L52">        this.quantidade = quantidade;</span>
+<span class="fc" id="L53">        this.valorUnidade = valorUnidade;</span>
+<span class="fc" id="L54">    }</span>
+
+<span class="fc" id="L56">    public Long getId() { return id; }</span>
+<span class="fc" id="L57">    public String getMatricula() { return matricula; }</span>
+<span class="fc" id="L58">    public String getNome() { return nome; }</span>
+<span class="fc" id="L59">    public Tipo getTipo() { return tipo; }</span>
+    @JsonFormat(shape = JsonFormat.Shape.STRING)
+<span class="fc" id="L61">    public BigDecimal getSalarioBase() { return salarioBase; }</span>
+    @JsonFormat(shape = JsonFormat.Shape.STRING)
+<span class="fc" id="L63">    public BigDecimal getVendas() { return vendas; }</span>
+<span class="fc" id="L64">    public BigDecimal getComissao() { return comissao; }</span>
+<span class="fc" id="L65">    public Integer getQuantidade() { return quantidade; }</span>
+    @JsonFormat(shape = JsonFormat.Shape.STRING)
+<span class="fc" id="L67">    public BigDecimal getValorUnidade() { return valorUnidade; }</span>
+
+    @JsonFormat(shape = JsonFormat.Shape.STRING)
+    public BigDecimal getAdicional() {
+<span class="fc" id="L71">        return tipo.adicional(this).setScale(2, RoundingMode.HALF_UP);</span>
+    }
+
+    @JsonFormat(shape = JsonFormat.Shape.STRING)
+    public BigDecimal getSalarioFinal() {
+<span class="fc" id="L76">        return salarioBase.add(getAdicional()).setScale(2, RoundingMode.HALF_UP);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

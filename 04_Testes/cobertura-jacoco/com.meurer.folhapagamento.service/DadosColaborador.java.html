@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DadosColaborador.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">folha-pagamento</a> &gt; <a href="index.source.html" class="el_package">com.meurer.folhapagamento.service</a> &gt; <span class="el_source">DadosColaborador.java</span></div><h1>DadosColaborador.java</h1><pre class="source lang-java linenums">package com.meurer.folhapagamento.service;
+
+import com.meurer.folhapagamento.model.Tipo;
+import jakarta.validation.constraints.*;
+import java.math.BigDecimal;
+
+<span class="fc" id="L7">public record DadosColaborador(</span>
+    @NotBlank(message = &quot;Informe a matrícula.&quot;)
+    @Pattern(regexp = &quot;[0-9]{6}&quot;, message = &quot;A matrícula deve conter exatamente seis dígitos de 0 a 9.&quot;) String matricula,
+    @NotBlank(message = &quot;Informe o nome.&quot;) @Size(max = 160)
+    @Pattern(regexp = &quot;\\p{L}[\\p{L}\\p{M}]*(?: +\\p{L}[\\p{L}\\p{M}]*)*&quot;,
+             message = &quot;O nome deve conter apenas letras e espaços entre palavras.&quot;) String nome,
+    @NotNull(message = &quot;Selecione a categoria.&quot;) Tipo tipo,
+    @NotNull(message = &quot;Informe o salário base.&quot;)
+    @PositiveOrZero(message = &quot;O salário base não pode ser negativo.&quot;)
+    @Digits(integer = 15, fraction = 2) BigDecimal salarioBase,
+    @PositiveOrZero(message = &quot;O valor das vendas não pode ser negativo.&quot;)
+    @Digits(integer = 15, fraction = 2) BigDecimal vendas,
+    @DecimalMin(value = &quot;0&quot;, message = &quot;A comissão deve estar entre 0% e 100%.&quot;)
+    @DecimalMax(value = &quot;100&quot;, message = &quot;A comissão deve estar entre 0% e 100%.&quot;)
+    @Digits(integer = 3, fraction = 2) BigDecimal comissao,
+    @PositiveOrZero(message = &quot;A quantidade produzida não pode ser negativa.&quot;) Integer quantidade,
+    @PositiveOrZero(message = &quot;O valor unitário não pode ser negativo.&quot;)
+    @Digits(integer = 15, fraction = 2) BigDecimal valorUnidade
+) {}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
